@@ -26,9 +26,14 @@ DEFAULT_OUTPUT = "/output/entry.txt"
 
 def main() -> int:
     """Validate the entry, write it as one line, and verify by read-back."""
-    # Gate: exactly one line, 1..160 characters.
-    if not (1 <= len(ENTRY) <= MAX_CHARS) or "\n" in ENTRY:
-        print(f"entry invalid: {len(ENTRY)} chars", file=sys.stderr)
+    # Gate: exactly one line, 1..160 characters. Checked separately so a
+    # failure says which rule broke instead of a bare "invalid".
+    if "\n" in ENTRY or "\r" in ENTRY:
+        print("entry invalid: must be a single line", file=sys.stderr)
+        return 1
+    if not (1 <= len(ENTRY) <= MAX_CHARS):
+        print(f"entry invalid: {len(ENTRY)} chars (gate 1-{MAX_CHARS})",
+              file=sys.stderr)
         return 1
 
     output = Path(os.environ.get("ENTRY_OUTPUT_PATH", DEFAULT_OUTPUT))

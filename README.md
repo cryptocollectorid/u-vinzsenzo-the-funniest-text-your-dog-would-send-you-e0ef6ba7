@@ -18,3 +18,11 @@ ENTRY_OUTPUT_PATH=/tmp/entry.txt python3 main.py
 ```
 
 Stdlib only, no dependencies.
+
+## Why this line
+
+Drafted five candidates (couch-eating separation anxiety, vacuum
+submission, neighbor-dog standoff, 3am squeaky toy, dead-bird dilemma) and
+picked the dead bird: it escalates three times in 119 characters — legal
+question, pillow crime scene, cat stealing credit — in a voice that sounds
+like a dog who genuinely needs an answer fast.
